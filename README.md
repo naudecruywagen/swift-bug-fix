@@ -15,10 +15,36 @@ This skill fills those gaps by providing a phased workflow that gates progress o
 
 ## Installation
 
+### Claude Code (terminal & Mac app)
+
 Copy the `swift-bug-fix` directory into your Claude Code skills directory:
 
 ```bash
 cp -r swift-bug-fix ~/.claude/skills/swift-bug-fix
+```
+
+### Xcode 26.3+
+
+Xcode's Claude agent looks for skills in a separate directory:
+
+```bash
+mkdir -p ~/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/skills
+cp -r swift-bug-fix ~/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/skills/swift-bug-fix
+```
+
+Restart Xcode after installing.
+
+### Using the skill everywhere (symlink)
+
+If you want a single copy that works in both Claude Code and Xcode, install to one location and symlink from the other:
+
+```bash
+# Install to Claude Code
+cp -r swift-bug-fix ~/.claude/skills/swift-bug-fix
+
+# Symlink into Xcode
+mkdir -p ~/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/skills
+ln -s ~/.claude/skills/swift-bug-fix ~/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/skills/swift-bug-fix
 ```
 
 ## Usage
