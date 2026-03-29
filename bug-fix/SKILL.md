@@ -4,8 +4,7 @@ description: >
   Structured bug-fixing workflow for Swift iOS/macOS projects. Guides you through clarifying the
   problem, investigating root causes, writing a failing test, fixing the defect, and verifying the
   fix. Use when the user reports a crash, unexpected behavior, UI glitch, data loss, wrong output,
-  performance issue, or any defect in existing code. Invoke with /bug-fix or by asking the agent
-  to use this skill.
+  performance issue, or any defect in existing code.
 ---
 
 # Bug Fix — Swift iOS/macOS
@@ -22,9 +21,19 @@ Jumping straight to code changes when a bug report is ambiguous leads to fixes t
 
 Before touching any code, build a clear mental model of the problem. Read the user's description carefully and identify what you know, what you assume, and what is ambiguous.
 
+### Calibrate your depth
+
+Not every bug report needs the same level of questioning. Match your response to the clarity of the report:
+
+- **Vague report** ("it crashes sometimes", "the UI looks wrong") — ask for reproduction steps, expected vs actual behavior, and environment before investigating anything.
+- **Partial report** (specific symptom but missing steps or context) — ask targeted questions about the gaps, then begin investigation in parallel where you can.
+- **Detailed report** (exact steps, file/line reference, stack trace, expected vs actual) — acknowledge the report, state any assumptions you're making, and move directly to Phase 2. Don't ask questions the user has already answered.
+
+The goal is to avoid two failure modes: asking so many questions that you slow down a user who gave you everything, or charging ahead on a vague report and fixing the wrong thing.
+
 ### Gather reproduction steps
 
-Ask the user for concrete steps to reproduce the bug if they haven't provided them. Vague descriptions like "it crashes sometimes" or "the UI looks wrong" are not actionable — you need specifics.
+If the report is vague or partial, ask the user for concrete steps to reproduce the bug. Vague descriptions like "it crashes sometimes" or "the UI looks wrong" are not actionable — you need specifics.
 
 What you need to know:
 - **Exact steps** to trigger the bug (screen, action, input, sequence)
@@ -99,9 +108,9 @@ Before writing the fix, write a test that reproduces the bug and fails. This pro
 
 - The test must fail with the current (buggy) code
 - The test name should describe the bug scenario, not the implementation detail
-- Follow the project's existing test patterns (look at neighboring test files for conventions)
-- Use `makeSUT()` pattern if the project uses it
-- Use the project's test framework (XCTest or Swift Testing — check existing tests)
+- Follow the project's existing test patterns — look at neighboring test files for conventions around setup helpers, assertion styles, naming, and directory structure. The project's established patterns take precedence over any defaults here.
+- Use the project's test framework (XCTest or Swift Testing — check existing tests to determine which)
+- If the project has testing-related skills available (e.g., TDD, testing framework skills), consult them for guidance on test structure and patterns
 
 ### Test naming
 
@@ -141,22 +150,12 @@ Run the test you wrote in Phase 3. It must now pass.
 
 ### Run the full test suite
 
-Run the project's entire test suite to confirm nothing else broke. If any tests fail:
+Run the project's entire test suite to confirm nothing else broke. Use whatever test runner the project already uses — check for a `Makefile`, `fastlane`, or scripts directory first. If Xcode MCP tools are available, prefer them over command-line tools.
+
+If any tests fail:
 - Determine whether the failures are related to your change or pre-existing
 - If related to your change, fix them before declaring the bug fixed
 - If pre-existing, mention them to the user but don't block on them
-
-### How to run tests
-
-If Xcode MCP tools are available (e.g., build, run tests, get build errors), prefer them over command-line tools — they integrate directly with the project's scheme and destination configuration and avoid common `xcodebuild` pitfalls.
-
-If Xcode MCP tools are not available, fall back to `xcodebuild test` or the project's established test command. Look for a `Makefile`, `fastlane`, or scripts directory for project-specific test commands. If none exist, use:
-
-```bash
-xcodebuild test -scheme <scheme> -destination '<destination>' | xcpretty
-```
-
-Check the project for the correct scheme and destination. For macOS projects use `platform=macOS`. For iOS projects use a simulator destination.
 
 ---
 
