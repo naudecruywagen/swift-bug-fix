@@ -1,4 +1,4 @@
-# Bug Fix Skill — Swift iOS/macOS
+# Swift Bug Fix — Claude Code Skill
 
 A [Claude Code](https://docs.anthropic.com/en/docs/claude-code) skill that provides a structured bug-fixing workflow for Swift iOS/macOS projects. It guides Claude through clarifying the problem, investigating root causes, writing a failing test, fixing the defect, and verifying the fix.
 
@@ -15,10 +15,10 @@ This skill fills those gaps by providing a phased workflow that gates progress o
 
 ## Installation
 
-Copy the `bug-fix` directory into your Claude Code skills directory:
+Copy the `swift-bug-fix` directory into your Claude Code skills directory:
 
 ```bash
-cp -r bug-fix ~/.claude/skills/bug-fix
+cp -r swift-bug-fix ~/.claude/skills/swift-bug-fix
 ```
 
 ## Usage
@@ -27,12 +27,12 @@ This skill is designed for explicit invocation. Use it when a user reports a cra
 
 **Slash command:**
 ```
-/bug-fix
+/swift-bug-fix
 ```
 
 **Explicit instruction:**
 ```
-Use the bug-fix skill to investigate this issue.
+Use the swift-bug-fix skill to investigate this issue.
 ```
 
 > **Note on auto-triggering:** Claude Code considers bug fixing something it can handle directly without consulting a skill. During development, this skill's auto-trigger rate was consistently low (~10-15%) regardless of description wording — Claude prefers to jump straight into investigation. For reliable use, invoke the skill explicitly using the methods above.

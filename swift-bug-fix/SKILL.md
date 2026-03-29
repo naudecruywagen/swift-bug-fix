@@ -1,5 +1,5 @@
 ---
-name: bug-fix
+name: swift-bug-fix
 description: >
   Structured bug-fixing workflow for Swift iOS/macOS projects. Guides you through clarifying the
   problem, investigating root causes, writing a failing test, fixing the defect, and verifying the
@@ -7,7 +7,7 @@ description: >
   performance issue, or any defect in existing code.
 ---
 
-# Bug Fix — Swift iOS/macOS
+# Swift Bug Fix
 
 This skill turns bug reports into verified fixes through a disciplined workflow: clarify the problem, find the root cause, prove the bug with a failing test, fix it, and confirm nothing else broke. The goal is permanent fixes — no band-aids, no workarounds that paper over the real issue.
 
